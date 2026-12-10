@@ -1,3 +1,4 @@
+import { ApiResponse } from "@/types/api.types";
 import axios from "axios";
 
 const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -21,9 +22,12 @@ interface ApiRequestOptions {
   headers?: Record<string, string>;
 }
 
-const httpGet = async (endPoint: string, options?: ApiRequestOptions) => {
+const httpGet = async <TData>(
+  endPoint: string,
+  options?: ApiRequestOptions,
+): Promise<ApiResponse<TData>> => {
   try {
-    const response = await axiosInstance().get(endPoint, {
+    const response = await axiosInstance().get<ApiResponse<TData>>(endPoint, {
       params: options?.params,
       headers: options?.headers,
     });
@@ -34,16 +38,20 @@ const httpGet = async (endPoint: string, options?: ApiRequestOptions) => {
   }
 };
 
-const httpPost = async (
+const httpPost = async <TData>(
   endPoint: string,
   data: unknown,
   options?: ApiRequestOptions,
-) => {
+): Promise<ApiResponse<TData>> => {
   try {
-    const response = await axiosInstance().post(endPoint, data, {
-      params: options?.params,
-      headers: options?.headers,
-    });
+    const response = await axiosInstance().post<ApiResponse<TData>>(
+      endPoint,
+      data,
+      {
+        params: options?.params,
+        headers: options?.headers,
+      },
+    );
     return response.data;
   } catch (error) {
     console.error(`post to ${endPoint} failed`, error);
@@ -51,16 +59,20 @@ const httpPost = async (
   }
 };
 
-const httpPut = async (
+const httpPut = async <TData>(
   endPoint: string,
   data: unknown,
   options?: ApiRequestOptions,
-) => {
+): Promise<ApiResponse<TData>> => {
   try {
-    const response = await axiosInstance().put(endPoint, data, {
-      params: options?.params,
-      headers: options?.headers,
-    });
+    const response = await axiosInstance().put<ApiResponse<TData>>(
+      endPoint,
+      data,
+      {
+        params: options?.params,
+        headers: options?.headers,
+      },
+    );
     return response.data;
   } catch (error) {
     console.error(`put to ${endPoint} failed`, error);
@@ -68,16 +80,20 @@ const httpPut = async (
   }
 };
 
-const httpPatch = async (
+const httpPatch = async <TData>(
   endPoint: string,
   data: unknown,
   options?: ApiRequestOptions,
-) => {
+): Promise<ApiResponse<TData>> => {
   try {
-    const response = await axiosInstance().patch(endPoint, data, {
-      params: options?.params,
-      headers: options?.headers,
-    });
+    const response = await axiosInstance().patch<ApiResponse<TData>>(
+      endPoint,
+      data,
+      {
+        params: options?.params,
+        headers: options?.headers,
+      },
+    );
     return response.data;
   } catch (error) {
     console.error(`patch to ${endPoint} failed`, error);
@@ -85,12 +101,18 @@ const httpPatch = async (
   }
 };
 
-const httpDelete = async (endPoint: string, options?: ApiRequestOptions) => {
+const httpDelete = async <TData>(
+  endPoint: string,
+  options?: ApiRequestOptions,
+): Promise<ApiResponse<TData>> => {
   try {
-    const response = await axiosInstance().delete(endPoint, {
-      params: options?.params,
-      headers: options?.headers,
-    });
+    const response = await axiosInstance().delete<ApiResponse<TData>>(
+      endPoint,
+      {
+        params: options?.params,
+        headers: options?.headers,
+      },
+    );
     return response.data;
   } catch (error) {
     console.error(`delete to ${endPoint} failed`, error);
