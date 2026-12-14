@@ -5,3 +5,4 @@ export const getContents = async () => {
   const contents = await httpClient.get("/content");
   return contents;
 };
+ 

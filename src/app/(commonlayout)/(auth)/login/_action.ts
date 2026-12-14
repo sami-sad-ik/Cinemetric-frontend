@@ -1,8 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { httpClient } from "@/lib/axios/httpClient";
+import { setTokenInCookie } from "@/lib/tokenUtils";
 import { ApiErrorResponse } from "@/types/api.types";
 import { ILoginResponse } from "@/types/auth.types";
 import { ILoginPayload, loginZodSchema } from "@/zod/auth.validation";
+import { redirect } from "next/navigation";
 
 export const loginAction = async (
   payload: ILoginPayload,
@@ -19,9 +21,15 @@ export const loginAction = async (
     }
     const response = await httpClient.post<ILoginResponse>(
       "/auth/sign-in/email",
-      payload,
+
+      parsedPayload.data,
     );
-    return response.data;
+    const { accessToken, refreshToken, token } = response.data;
+    await setTokenInCookie("accessToken", accessToken);
+    await setTokenInCookie("refreshToken", refreshToken);
+    await setTokenInCookie("better-auth.session_token", token);
+
+    redirect("/dashboard");
   } catch (error: any) {
     return {
       success: false,
