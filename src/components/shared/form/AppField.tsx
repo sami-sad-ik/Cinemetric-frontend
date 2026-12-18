@@ -66,7 +66,11 @@ const AppField = ({
           onChange={(e) => field.handleChange(e.target.value)}
           aria-invalid={hasError}
           aria-describedby={hasError ? `${field.name}-error` : undefined}
-          className={cn(append && "pr-10", prepend && "pl-10")}
+          className={cn(
+            append && "pr-10",
+            prepend && "pl-10",
+            hasError && "border-destructive focus:visible:ring-destructive",
+          )}
         />
         {append && (
           <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none z-10">
