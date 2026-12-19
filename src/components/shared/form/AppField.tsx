@@ -1,6 +1,7 @@
 import { AnyFieldApi } from "@tanstack/react-form";
 import { cn } from "cn";
 import React from "react";
+import { Input } from "../../ui/input";
 import { Label } from "../../ui/label";
 
 type AppFieldProps = {
@@ -49,34 +50,36 @@ const AppField = ({
         className={cn(hasError && "text-destructive")}>
         {label}
       </Label>
-      <div className="relative">
-        {prepend && (
-          <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none z-10">
-            {prepend}
-          </div>
-        )}
-        <input
-          id={field.name}
-          type={type}
-          placeholder={placeholder}
-          disabled={disabled}
-          required={required}
-          value={field.state.value}
-          onBlur={field.handleBlur}
-          onChange={(e) => field.handleChange(e.target.value)}
-          aria-invalid={hasError}
-          aria-describedby={hasError ? `${field.name}-error` : undefined}
-          className={cn(
-            append && "pr-10",
-            prepend && "pl-10",
-            hasError && "border-destructive focus:visible:ring-destructive",
+      <div>
+        <div className="relative">
+          {prepend && (
+            <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none z-10">
+              {prepend}
+            </div>
           )}
-        />
-        {append && (
-          <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none z-10">
-            {append}
-          </div>
-        )}
+          <Input
+            id={field.name}
+            type={type}
+            placeholder={placeholder}
+            disabled={disabled}
+            required={required}
+            value={field.state.value}
+            onBlur={field.handleBlur}
+            onChange={(e) => field.handleChange(e.target.value)}
+            aria-invalid={hasError}
+            aria-describedby={hasError ? `${field.name}-error` : undefined}
+            className={cn(
+              append && "pr-10",
+              prepend && "pl-10",
+              hasError && "border-destructive focus-visible:ring-destructive",
+            )}
+          />
+          {append && (
+            <div className="absolute inset-y-0 right-0 flex items-center pr-1 pointer-events-none z-10 [&>*]:pointer-events-auto">
+              {append}
+            </div>
+          )}
+        </div>
         {hasError && (
           <p
             id={`${field.name}-error`}
