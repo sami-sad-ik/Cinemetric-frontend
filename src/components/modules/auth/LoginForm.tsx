@@ -16,15 +16,13 @@ import {
 } from "@/components/ui/card";
 import { ILoginPayload, loginZodSchema } from "@/zod/auth.validation";
 import { useForm } from "@tanstack/react-form";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 const LoginForm = () => {
-  const router = useRouter();
-  const queryClient = useQueryClient();
+  // const queryClient = useQueryClient();
   const [serverError, setServerError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
   const { mutateAsync, isPending } = useMutation({
@@ -43,8 +41,15 @@ const LoginForm = () => {
           setServerError(result.message || "Login failed");
         }
       } catch (error: any) {
-        console.log("Login error:", error);
-        setServerError(error.message || "An error occurred during login");
+        const digest = error?.digest;
+        const message = error?.message;
+        if (
+          (typeof digest === "string" && digest.startsWith("NEXT_REDIRECT")) ||
+          (typeof message === "string" && message.includes("NEXT_REDIRECT"))
+        ) {
+          return;
+        }
+        setServerError(message || "An error occurred during login");
       }
     },
   });
@@ -94,7 +99,9 @@ const LoginForm = () => {
                     onClick={() => setShowPassword((value) => !value)}
                     variant={"ghost"}
                     size={"icon"}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
                     aria-pressed={showPassword}>
                     {showPassword ? (
                       <Eye className="size-4" aria-hidden={true} />
@@ -122,7 +129,9 @@ const LoginForm = () => {
           <form.Subscribe
             selector={(s) => [s.canSubmit, s.isSubmitting] as const}>
             {([canSubmit, isSubmitting]) => (
-              <AppSubmitButton isPending={isSubmitting} disabled={!canSubmit}>
+              <AppSubmitButton
+                isPending={isSubmitting || isPending}
+                disabled={!canSubmit}>
                 Log In
               </AppSubmitButton>
             )}
@@ -143,7 +152,11 @@ const LoginForm = () => {
           className="w-full"
           onClick={() => {
             const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
-            router.push(`${baseUrl}/auth/login/google`);
+            if (!baseUrl) return;
+
+            const loginUrl = new URL(`${baseUrl}/auth/login/google`);
+            loginUrl.searchParams.set("redirect", "/dashboard");
+            window.location.assign(loginUrl.toString());
           }}>
           <svg
             xmlns="http://w3.org"

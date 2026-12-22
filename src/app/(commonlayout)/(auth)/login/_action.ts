@@ -1,4 +1,5 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+"use server";
+
 import { httpClient } from "@/lib/axios/httpClient";
 import { setTokenInCookie } from "@/lib/tokenUtils";
 import { ApiErrorResponse } from "@/types/api.types";
@@ -9,31 +10,33 @@ import { redirect } from "next/navigation";
 export const loginAction = async (
   payload: ILoginPayload,
 ): Promise<ILoginResponse | ApiErrorResponse> => {
+  const parsedPayload = loginZodSchema.safeParse(payload);
+  if (!parsedPayload.success) {
+    const firstError =
+      parsedPayload.error.issues[0].message || "Invalid payload";
+    return {
+      success: false,
+      message: firstError,
+    };
+  }
+
   try {
-    const parsedPayload = loginZodSchema.safeParse(payload);
-    if (!parsedPayload.success) {
-      const firstError =
-        parsedPayload.error.issues[0].message || "Invalid payload";
-      return {
-        success: false,
-        message: firstError,
-      };
-    }
     const response = await httpClient.post<ILoginResponse>(
       "/auth/sign-in/email",
-
       parsedPayload.data,
     );
     const { accessToken, refreshToken, token } = response.data;
+
     await setTokenInCookie("accessToken", accessToken);
     await setTokenInCookie("refreshToken", refreshToken);
-    await setTokenInCookie("better-auth.session_token", token);
-
-    redirect("/dashboard");
-  } catch (error: any) {
+    await setTokenInCookie("better-auth.session_token", token, 60 * 60 * 24);
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Unknown error";
     return {
       success: false,
-      message: `Login failed: ${error.message || "Unknown error"}`,
+      message: `Login failed: ${message}`,
     };
   }
+
+  redirect("/dashboard");
 };

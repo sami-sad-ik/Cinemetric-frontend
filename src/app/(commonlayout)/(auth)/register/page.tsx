@@ -1,9 +1,7 @@
+import RegisterForm from "@/components/modules/auth/RegisterForm";
+
 const RegisterPage = () => {
-  return (
-    <div>
-      <p>register page</p>
-    </div>
-  );
+  return <RegisterForm />;
 };
 
 export default RegisterPage;

@@ -20,7 +20,11 @@ const getTokenSecordsRemaining = (token: string): number => {
   }
 };
 
-export const setTokenInCookie = async (name: string, token: string) => {
+export const setTokenInCookie = async (
+  name: string,
+  token: string,
+  fallbackMaxAge: number = 60 * 60 * 24, // 1 day in seconds
+) => {
   const maxAgeInSeconds = getTokenSecordsRemaining(token);
-  await setCookie(name, token, maxAgeInSeconds);
+  await setCookie(name, token, maxAgeInSeconds || fallbackMaxAge);
 };
