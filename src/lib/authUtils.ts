@@ -4,6 +4,8 @@ export const isAuthRoute = (pathname: string): boolean => {
   return authRoutes.some((route: string) => route === pathname);
 };
 
+export type UserRole = "USER" | "ADMIN" | "SUPER_ADMIN";
+
 export interface routeConfig {
   pattern: RegExp[];
   exact: string[];
@@ -41,9 +43,6 @@ export const getRouteOwner = (
     return "USER";
   }
   if (isRouteMatches(pathname, adminOrSuperAdminProtectedRoutes)) {
-    return "SUPER_ADMIN";
-  }
-  if (isRouteMatches(pathname, adminOrSuperAdminProtectedRoutes)) {
     return "ADMIN";
   }
   if (isRouteMatches(pathname, commonProtectedRoutes)) {
@@ -52,7 +51,7 @@ export const getRouteOwner = (
   return null;
 };
 
-export const getDefaultRoute = (role: "USER" | "ADMIN" | "SUPER_ADMIN") => {
+export const getDefaultRoute = (role: UserRole) => {
   if (role === "USER") {
     return "/dashboard";
   }
