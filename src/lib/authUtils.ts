@@ -51,7 +51,7 @@ export const getRouteOwner = (
   return null;
 };
 
-export const getDefaultRoute = (role: UserRole) => {
+export const getDefaultDashboardRoute = (role: UserRole) => {
   if (role === "USER") {
     return "/dashboard";
   }
@@ -59,4 +59,22 @@ export const getDefaultRoute = (role: UserRole) => {
     return "/admin/dashboard";
   }
   return "/";
+};
+
+export const isValidRedirectForRole = (
+  redirectPath: string,
+  role: UserRole,
+): boolean => {
+  const routeOwner = getRouteOwner(redirectPath);
+  const unifyAdminAndSuperAdminRole = role === "SUPER_ADMIN" ? "ADMIN" : role;
+  role = unifyAdminAndSuperAdminRole;
+  if (routeOwner === null) {
+    return true; // Public route
+  } else if (routeOwner === "COMMON") {
+    return true; // Common protected route
+  }
+  if (routeOwner === role) {
+    return true; // Role-based protected route
+  }
+  return false; // Not valid for the user's role
 };

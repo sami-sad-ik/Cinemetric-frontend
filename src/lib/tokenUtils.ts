@@ -1,21 +1,23 @@
 "use server";
 
-import jwt, { JwtPayload } from "jsonwebtoken";
+import jwt from "jsonwebtoken";
 import { setCookie } from "./cookieUtils";
 
-const JWT_SECRET_KEY = process.env.JWT_SECRET_KEY;
 const getTokenSecordsRemaining = (token: string): number => {
   if (!token) return 0;
 
   try {
-    const tokenPayload = JWT_SECRET_KEY
-      ? (jwt.verify(token, JWT_SECRET_KEY) as JwtPayload)
-      : (jwt.decode(token) as JwtPayload);
-    if (tokenPayload && !tokenPayload.exp) return 0;
-    const remainingSeconds = tokenPayload.exp! - Math.floor(Date.now() / 1000);
+    const tokenPayload = jwt.decode(token);
+    if (
+      !tokenPayload ||
+      typeof tokenPayload === "string" ||
+      typeof tokenPayload.exp !== "number"
+    ) {
+      return 0;
+    }
+    const remainingSeconds = tokenPayload.exp - Math.floor(Date.now() / 1000);
     return remainingSeconds > 0 ? remainingSeconds : 0;
-  } catch (error) {
-    console.error("Error decoding token:", error);
+  } catch {
     return 0;
   }
 };
@@ -27,4 +29,16 @@ export const setTokenInCookie = async (
 ) => {
   const maxAgeInSeconds = getTokenSecordsRemaining(token);
   await setCookie(name, token, maxAgeInSeconds || fallbackMaxAge);
+};
+
+export const isTokenExpiringSoon = (
+  token: string,
+  thresholdInSeconds: number = 300,
+) => {
+  const remainingSeconds = getTokenSecordsRemaining(token);
+  return remainingSeconds > 0 && remainingSeconds <= thresholdInSeconds;
+};
+export const isTokenExpired = async (token: string) => {
+  const remainingSeconds = getTokenSecordsRemaining(token);
+  return remainingSeconds <= 0;
 };
