@@ -6,7 +6,7 @@ import {
   isAuthRoute,
   UserRole,
 } from "./lib/authUtils";
-import { getNewTokensWithRefreshToken } from "./services/authServices";
+import { getNewTokensWithRefreshToken } from "./services/authService";
 import { isTokenExpiringSoon } from "./lib/tokenUtils";
 
 const refreshTokenMiddleware = async (refreshToken: string) => {

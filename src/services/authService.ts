@@ -1,6 +1,7 @@
 "use server";
 
 import { setTokenInCookie } from "@/lib/tokenUtils";
+import { cookies } from "next/headers";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
@@ -38,4 +39,22 @@ export const getNewTokensWithRefreshToken = async (
     console.error("Error refreshing token:", error);
     return false;
   }
+};
+
+export const getUserInfo = async () => {
+  const cookieStore = await cookies();
+  const accessToken = cookieStore.get("accessToken")?.value;
+  if (!accessToken) return null;
+  const res = await fetch(`${BASE_URL}/auth/me`, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+      Cookie: `accessToken=${accessToken}`,
+    },
+  });
+  if (!res.ok) {
+    return null;
+  }
+  const { data } = await res.json();
+  return data;
 };

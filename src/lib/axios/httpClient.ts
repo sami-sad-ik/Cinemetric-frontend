@@ -1,7 +1,7 @@
 import { ApiResponse } from "@/types/api.types";
 import axios from "axios";
 import { isTokenExpiringSoon } from "../tokenUtils";
-import { getNewTokensWithRefreshToken } from "@/services/authServices";
+import { getNewTokensWithRefreshToken } from "@/services/authService";
 import { cookies } from "next/headers";
 
 const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
