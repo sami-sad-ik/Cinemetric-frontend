@@ -1,6 +1,7 @@
 "use client";
 
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Separator } from "@/components/ui/separator";
 import { getIconComponent } from "@/lib/iconMapper";
 import { NavSection } from "@/types/dashboard.types";
 import { UserInfo } from "@/types/user.types";
@@ -52,12 +53,15 @@ const DashboardSidebarContent = ({
                           ? "bg-primary text-primary-foreground"
                           : "text-muted-foreground bg-accent hover:text-accent-foreground",
                       )}>
-                      <Icon className="size-5 shrink-0" />
+                      <Icon className="w-4 h-4" />
                       <span>{item.label}</span>
                     </Link>
                   );
                 })}
               </div>
+              {sectionId < navItems.length - 1 && (
+                <Separator className="my-4" />
+              )}
             </div>
           ))}
         </nav>
