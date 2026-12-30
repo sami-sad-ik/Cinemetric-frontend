@@ -7,8 +7,8 @@ const RoolDashboardLayout = ({ children }: { children: React.ReactNode }) => {
       <div className="flex flex-1 flex-col overflow-hidden">
         {/* dashboard navbar */}
         {/* dashboard content */}
-        <main className="flex-1 overflow-y-auto bg-muted/10 p-4 md:p-6">
-          <div>{children}</div>
+        <main className="flex-1 overflow-y-auto bg-muted/10 p-4 md:p-3">
+          <div className="h-full">{children}</div>
         </main>
       </div>
     </div>

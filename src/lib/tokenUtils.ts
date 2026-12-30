@@ -31,11 +31,11 @@ export const setTokenInCookie = async (
   await setCookie(name, token, maxAgeInSeconds || fallbackMaxAge);
 };
 
-export const isTokenExpiringSoon = (
+export const isTokenExpiringSoon = async (
   token: string,
   thresholdInSeconds: number = 300,
 ) => {
-  const remainingSeconds = getTokenSecordsRemaining(token);
+  const remainingSeconds =  getTokenSecordsRemaining(token);
   return remainingSeconds > 0 && remainingSeconds <= thresholdInSeconds;
 };
 export const isTokenExpired = async (token: string) => {

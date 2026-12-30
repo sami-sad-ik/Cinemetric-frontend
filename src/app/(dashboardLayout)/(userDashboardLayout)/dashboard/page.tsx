@@ -1,9 +1,7 @@
+import DashboardSidebar from "@/components/modules/dashboard/DashboardSidebar";
+
 const UserDashboardPage = () => {
-  return (
-    <div>
-      <p>user dashboard page</p>
-    </div>
-  );
+  return <DashboardSidebar />;
 };
 
 export default UserDashboardPage;
