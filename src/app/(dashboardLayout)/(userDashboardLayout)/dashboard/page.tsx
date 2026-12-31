@@ -1,7 +1,13 @@
+import DashboardNavbar from "@/components/modules/dashboard/DashboardNavbar";
 import DashboardSidebar from "@/components/modules/dashboard/DashboardSidebar";
 
 const UserDashboardPage = () => {
-  return <DashboardSidebar />;
+  return (
+    <div>
+      <DashboardNavbar />
+      <DashboardSidebar />
+    </div>
+  );
 };
 
 export default UserDashboardPage;
